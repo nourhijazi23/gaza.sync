@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <title>التسليم الميداني - Gaza Sync</title>
+  <link rel="manifest" href="../js/field_worker.webmanifest">
+  <link rel="stylesheet" href="../css/professional.css">
+  <link rel="stylesheet" href="../css/field-worker.css">
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+  <script src="../js/field-worker.js" defer></script>
+</head>
+<body class="field-worker-page">
+  <main class="field-worker-shell">
+    <header class="field-worker-header">
+      <a href="FF.htm" class="field-worker-brand">
+        <img src="../assets/logo.jpg" alt="">
+        <span>Gaza Sync <small>التسليم الميداني</small></span>
+      </a>
+      <div class="field-worker-actions">
+        <span id="connectionState" class="connection-state" role="status">جارٍ التحقق من الاتصال</span>
+        <a href="../php/logout.php" class="field-worker-logout">خروج</a>
+      </div>
+    </header>
+
+    <section class="field-worker-intro">
+      <h1>تسجيل تسليم مساعدة</h1>
+      <p>افحص الأهلية قبل التسليم. عند انقطاع الإنترنت تُحفظ العملية مؤقتًا على هذا الجهاز وتُعاد مراجعتها عند المزامنة.</p>
+    </section>
+
+    <section class="field-worker-card" aria-labelledby="deliveryTitle">
+      <h2 id="deliveryTitle">بيانات المستفيد</h2>
+      <div class="field-worker-form">
+        <label for="nationalId">رقم الهوية (9 أرقام)</label>
+        <div class="identity-entry">
+          <input id="nationalId" type="text" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="أدخل رقم الهوية">
+          <button id="scanButton" type="button" class="button-secondary">مسح QR</button>
+        </div>
+        <div id="qrReader" class="qr-reader" hidden></div>
+
+        <label for="aidType">نوع المساعدة</label>
+        <select id="aidType">
+          <option value="water">مياه</option>
+          <option value="gas">غاز</option>
+          <option value="food_basket">طرد غذائي</option>
+        </select>
+
+        <label for="quantity">الكمية</label>
+        <input id="quantity" type="number" min="0.01" step="0.01" value="1">
+
+        <div class="field-worker-buttons">
+          <button id="checkButton" type="button" class="button-secondary">فحص الأهلية</button>
+          <button id="recordButton" type="button" class="button-primary">تسجيل التسليم</button>
+        </div>
+      </div>
+      <div id="fieldMessage" class="field-message" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="field-worker-card" aria-labelledby="queueTitle">
+      <div class="queue-heading">
+        <h2 id="queueTitle">عمليات هذا الجهاز</h2>
+        <button id="syncButton" type="button" class="button-secondary">مزامنة الآن</button>
+      </div>
+      <p class="queue-note">العمليات المعلّقة لا تُعدّ مؤكدة حتى يقبلها الخادم بعد فحص التكرار.</p>
+      <ul id="deliveryQueue" class="delivery-queue"></ul>
+    </section>
+  </main>
+</body>
+</html>

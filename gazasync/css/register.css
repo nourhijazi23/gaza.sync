@@ -1,0 +1,12 @@
+.register-container,
+.auth-wrapper {
+  min-height: 100vh;
+  direction: rtl;
+}
+
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+}

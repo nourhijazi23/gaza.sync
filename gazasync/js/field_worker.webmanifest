@@ -1,0 +1,9 @@
+{
+  "name": "Gaza Sync - التسليم الميداني",
+  "short_name": "Gaza Sync",
+  "start_url": "../html/field_worker.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "icons": []
+}

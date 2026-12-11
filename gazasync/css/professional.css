@@ -1,0 +1,23 @@
+:root {
+  --gs-primary: #2563eb;
+  --gs-dark: #0f172a;
+  --gs-text: #e5e7eb;
+  --gs-muted: #94a3b8;
+  --gs-border: rgba(255, 255, 255, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Cairo", "Tajawal", Arial, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
